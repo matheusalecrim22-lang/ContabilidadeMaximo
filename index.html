@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- para o site funcionar no celular -->
+  <meta name="description" content="Escritório de contabilidade: abertura de empresas, MEI, imposto de renda e consultoria contábil."> <!-- texto que o Google mostra nos resultados de busca -->
+  <title>Contabilidade Máximo</title> 
+  <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+    
+  <!-- CABEÇALHO / MENU -->
+  <header class="topo">
+    <div class="container topo-conteudo">
+      <a href="#inicio" class="logo">Contabilidade <span>Máximo</span></a>
+ 
+      <!-- Botão "hambúrguer": só aparece no celular (o CSS esconde no computador).
+           O JavaScript usa o id="menuBtn" para abrir e fechar o menu -->
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+ 
+      <nav id="menu" class="menu">
+        <!-- href="#servicos": link âncora, rola até o elemento com id="servicos" -->
+        <a href="#servicos">Serviços</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#checklist">Documentos</a>
+        <a href="#faq">Dúvidas</a>
+        <!-- Duas classes ao mesmo tempo: "btn" e "btn-pequeno" fazem o link parecer um botão -->
+        <a href="#contato" class="btn btn-pequeno">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+ 
+  <main>
+    <!-- INÍCIO (HERO = a primeira área grande, que causa a primeira impressão) -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1>Sua contabilidade em dia, <br>sem dor de cabeça.</h1> <!-- h1: título principal, só um por página -->
+        <p>Atendimento próximo e personalizado para pessoas físicas, MEIs e pequenas empresas.</p>
+        <div class="hero-botoes">
+          <a href="#contato" class="btn">Solicitar atendimento</a>
+          <a href="#servicos" class="btn btn-contorno">Conhecer serviços</a>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="secao">
+      <div class="container">
+        <h2>Nossos serviços</h2>
+        <p class="subtitulo">Tudo o que você precisa para manter seu negócio regularizado.</p>
+ 
+        <!-- "grade": o CSS transforma esta div em uma grade (CSS Grid) que organiza os cartões em colunas.
+             Os 6 cartões abaixo têm a mesma estrutura, só muda o conteúdo -->
+        <div class="grade">
+          <article class="cartao">
+            <div class="icone">🏢</div>
+            <h3>Abertura de empresas</h3>
+            <p>Cuidamos de todo o processo de registro e legalização do seu negócio.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone">🧾</div>
+            <h3>MEI</h3>
+            <p>Abertura, declaração anual e orientação para o Microempreendedor Individual.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone">📄</div>
+            <h3>Imposto de Renda</h3>
+            <p>Declaração de IRPF com segurança e atenção aos detalhes.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone">📊</div>
+            <h3>Contabilidade mensal</h3>
+            <p>Escrituração, balancetes e obrigações fiscais sempre em dia.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone">👥</div>
+            <h3>Departamento pessoal</h3>
+            <p>Folha de pagamento, admissões, rescisões e encargos trabalhistas.</p>
+          </article>
+          <article class="cartao">
+            <div class="icone">💡</div>
+            <h3>Consultoria</h3>
+            <p>Orientação para escolher o melhor enquadramento e planejar seu negócio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- SOBRE -->
+    <!-- Duas classes: "secao" (espaçamento) + "secao-clara" (fundo cinza claro, para alternar com as outras seções) -->
+    <section id="sobre" class="secao secao-clara">
+      <div class="container sobre">
+        <!-- <img>: insere a foto. src = caminho do arquivo (pasta img, nome mae3.jpeg).
+             alt = descrição da imagem (acessibilidade e caso ela não carregue) -->
+       <img src="img/mae3.jpeg" alt="Foto de [Nome da Contadora]" class="sobre-foto">
+        <div>
+          <h2>Sobre a contadora</h2>
+          <p>Olá! Sou a <strong>Eusangela Máximo</strong>, contadora registrada no CRC sob o nº <strong>MG-091153/0-8</strong>, com 20 anos de experiência ajudando pessoas e empresas a manterem suas finanças organizadas e dentro da lei.</p>
+          <p>Meu compromisso é explicar tudo de forma clara, sem jargões, para que você tome decisões com segurança.</p>
+ 
+          <!-- data-alvo: atributo personalizado que guarda o número FINAL.
+               Os números começam em 0 e o JavaScript anima a contagem até o valor de data-alvo
+               quando esta parte aparece na tela -->
+          <ul class="numeros">
+            <li><strong id="contClientes" data-alvo="150">0</strong><span>clientes atendidos</span></li>
+            <li><strong id="contAnos" data-alvo="20">0</strong><span>anos de experiência</span></li>
+            <li><strong id="contEmpresas" data-alvo="60">0</strong><span>empresas abertas</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- CHECKLIST INTERATIVO -->
+    <section id="checklist" class="secao">
+      <div class="container estreito">
+        <h2>Checklist de documentos</h2>
+        <p class="subtitulo">Escolha o tipo de serviço e veja o que separar. Marque conforme for reunindo.</p>
+ 
+        <!-- label for="tipoServico": liga o texto ao campo com esse id (clicar no texto seleciona o campo) -->
+        <label for="tipoServico" class="rotulo">Qual serviço você precisa?</label>
+ 
+        <!-- O JavaScript "escuta" quando o valor deste <select> muda (evento "change").
+             O "value" de cada opção (mei, empresa, irpf) é a CHAVE da lista de documentos no script.js -->
+        <select id="tipoServico">
+          <option value="">Selecione...</option>
+          <option value="mei">Abertura de MEI</option>
+          <option value="empresa">Abertura de empresa</option>
+          <option value="irpf">Declaração de Imposto de Renda</option>
+        </select>
+ 
+        <!-- "hidden": esta área começa ESCONDIDA. O JS mostra depois que a pessoa escolhe um serviço -->
+        <div id="areaChecklist" hidden>
+          <!-- Barra de progresso: o JS aumenta a largura da div #barra conforme os itens são marcados -->
+          <div class="progresso"><div id="barra"></div></div>
+          <p id="textoProgresso" class="progresso-texto"></p>
+          <!-- Esta lista começa VAZIA: o JavaScript cria cada item (<li>) dinamicamente -->
+          <ul id="listaDocs" class="lista-docs"></ul>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- FAQ (acordeão: clica na pergunta e a resposta abre) -->
+    <section id="faq" class="secao secao-clara">
+      <div class="container estreito">
+        <h2>Dúvidas frequentes</h2>
+        <div class="faq">
+          <!-- Cada item tem a mesma estrutura: um botão (pergunta) + uma div (resposta).
+               A resposta começa com altura 0 pelo CSS, e o JS aumenta a altura ao clicar -->
+          <div class="faq-item">
+            <button class="faq-pergunta" aria-expanded="false">Preciso de contador sendo MEI?</button>
+            <div class="faq-resposta"><p>Não é obrigatório, mas ter acompanhamento ajuda a evitar erros na declaração anual, no limite de faturamento e em outras obrigações.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pergunta" aria-expanded="false">Quanto tempo leva para abrir uma empresa?</button>
+            <div class="faq-resposta"><p>Depende do tipo de empresa, da atividade e do município. Entre em contato para receber uma estimativa para o seu caso.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pergunta" aria-expanded="false">Vocês atendem online?</button>
+            <div class="faq-resposta"><p>Sim! Grande parte do atendimento pode ser feita por WhatsApp, e-mail e videochamada.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-pergunta" aria-expanded="false">Como funciona o primeiro contato?</button>
+            <div class="faq-resposta"><p>Você preenche o formulário abaixo ou chama no WhatsApp, conta sua necessidade e retornamos para combinar os próximos passos.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- CONTATO -->
+    <section id="contato" class="secao">
+      <!-- Duas colunas (feitas pelo CSS): informações à esquerda e formulário à direita -->
+      <div class="container contato">
+        <div>
+          <h2>Fale conosco</h2>
+          <p>Preencha o formulário e sua mensagem será enviada direto para o nosso WhatsApp.</p>
+          <ul class="info">
+            <li>📍 Cassiano terra - Centro - 177</li>
+            <li>📞 (33) 99115-2883</li>
+            <li>✉️ maximoalecrim@hotmail.com</li>
+            <li>🕗 Seg a Sex, 8h às 18h</li>
+          </ul>
+        </div>
+ 
+        <!-- FORMULÁRIO
+             novalidate: desliga a validação automática do navegador, porque a validação
+             é feita por NÓS no JavaScript, com mensagens personalizadas.
+             Quando clica no botão "Enviar", o JS intercepta o envio (evento "submit"),
+             valida os campos e abre o WhatsApp com a mensagem pronta -->
+        <form id="formContato" novalidate>
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Seu nome completo"> <!-- placeholder: texto-dica que some ao digitar -->
+            <!-- <small> vazio: o JS escreve aqui a mensagem de erro, se houver -->
+            <small class="erro" id="erroNome"></small>
+          </div>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" placeholder="voce@email.com">
+            <small class="erro" id="erroEmail"></small>
+          </div>
+          <div class="campo">
+            <label for="telefone">Telefone</label>
+            <!-- type="tel": abre o teclado numérico no celular.
+                 maxlength="15": tamanho máximo, igual a "(32) 90000-0000".
+                 O JS formata o número automaticamente enquanto a pessoa digita (máscara) -->
+            <input type="tel" id="telefone" placeholder="(32) 90000-0000" maxlength="15">
+            <small class="erro" id="erroTelefone"></small>
+          </div>
+          <div class="campo">
+            <label for="assunto">Assunto</label>
+            <select id="assunto">
+              <option value="Abertura de empresa">Abertura de empresa</option>
+              <option value="MEI">MEI</option>
+              <option value="Imposto de Renda">Imposto de Renda</option>
+              <option value="Contabilidade mensal">Contabilidade mensal</option>
+              <option value="Outro assunto">Outro assunto</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" rows="4" placeholder="Como podemos ajudar?"></textarea> <!-- textarea: campo de várias linhas -->
+            <small class="erro" id="erroMensagem"></small>
+          </div>
+          <!-- type="submit": ao clicar, dispara o evento "submit" do formulário -->
+          <button type="submit" class="btn btn-cheio">Enviar pelo WhatsApp</button>
+          <!-- A mensagem de sucesso aparece aqui (preenchida pelo JS) -->
+          <p id="retorno" class="retorno" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+ 
+  <footer class="rodape">
+    <div class="container">
+      <!-- O JS coloca o ano atual dentro do <span id="ano">, então o rodapé nunca fica desatualizado -->
+      <p>© <span id="ano"></span> Contabilidade Máximo · CRC MG-091153/0-8</p>
+    </div>
+  </footer>
+ 
+  <!-- O <script> fica no FINAL do body de propósito: o navegador carrega todo o HTML primeiro
+       e só depois executa o JS, assim o JS já encontra todos os elementos da página -->
+  <script src="script.js"></script>
+</body>
+</html>
+ 
